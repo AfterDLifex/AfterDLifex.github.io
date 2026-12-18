@@ -166,7 +166,7 @@ export const STANDALONE_REPOS: RepoItem[] = [
   {
     repo: 'cosmic-dark-themes',
     label: 'Cosmic Dark Themes',
-    description: '25 dark VS Code themes — source for the Cosmic Themes Pack on Open VSX.',
+    description: '37 dark VS Code themes — source for the Cosmic Themes Pack on Open VSX.',
     language: 'JavaScript',
     langColor: '#f1e05a',
     isPrivate: true,
@@ -236,14 +236,6 @@ export const STANDALONE_REPOS: RepoItem[] = [
     updated: '2026-03-11',
     url: repoUrl('DecryptionToExelSheet'),
     group: 'tool',
-  },
-  {
-    repo: 'devhud-signing-keys',
-    label: 'DevHUD Signing Keys',
-    description: 'Code-signing assets for DevHUD release builds.',
-    isPrivate: true,
-    updated: '2026-12-02',
-    group: 'infra',
   },
 ];
 

@@ -36,6 +36,8 @@ const STYLE_CARDS: StyleCard[] = [
       { name: 'Brahma Creator', accent: '#d4a853' },
       { name: 'Void Meditation', accent: '#a855f7' },
       { name: 'Pulsar Beacon', accent: '#34d399' },
+      { name: 'Aurora Stillness', accent: '#8ec4d4' },
+      { name: 'Dusk Harbor', accent: '#b873f7' },
     ],
   },
   {
@@ -49,6 +51,8 @@ const STYLE_CARDS: StyleCard[] = [
       { name: 'Solar Flare', accent: '#d4a853' },
       { name: 'Void Walker', accent: '#a855f7' },
       { name: 'Neon Ronin', accent: '#34d399' },
+      { name: 'Cyberpunk Drift', accent: '#00ffff' },
+      { name: 'Crimson Syndicate', accent: '#ff4757' },
     ],
   },
   {
@@ -62,6 +66,8 @@ const STYLE_CARDS: StyleCard[] = [
       { name: 'Supernova Remnant', accent: '#ffff00' },
       { name: 'Astral Projection', accent: '#ff00ff' },
       { name: 'Tokyo Aftermath', accent: '#00ff00' },
+      { name: 'Ultraviolet Static', accent: '#a855f7' },
+      { name: 'Laser Garden', accent: '#34d399' },
     ],
   },
   {
@@ -75,6 +81,8 @@ const STYLE_CARDS: StyleCard[] = [
       { name: 'Celestial Archive', accent: '#e0b86a' },
       { name: 'Galactic Horizon', accent: '#b873f7' },
       { name: 'Observatory', accent: '#4ade80' },
+      { name: 'Patina Ledger', accent: '#d4a853' },
+      { name: 'Rosewood Court', accent: '#e8779e' },
     ],
   },
   {
@@ -88,12 +96,24 @@ const STYLE_CARDS: StyleCard[] = [
       { name: 'Ancient Codex', accent: '#d4a853' },
       { name: 'Eclipse Shadow', accent: '#a855f7' },
       { name: 'Oort Cloud', accent: '#7cb87c' },
+      { name: 'Ember Hour', accent: '#ff9500' },
+      { name: 'Gaslight Archive', accent: '#8ec4d4' },
+    ],
+  },
+  {
+    icon: 'plus',
+    title: 'Pastel',
+    desc: 'Soft, low-saturation darks — Catppuccin-inspired calm',
+    delay: 450,
+    themes: [
+      { name: 'Mocha Dream', accent: '#cba6f7' },
+      { name: 'Lavender Haze', accent: '#a6d189' },
     ],
   },
   {
     icon: 'orbit',
-    title: '☀️ Light Classic — NEW in v1.5.1',
-    desc: 'Clean, eye-friendly light themes for focused reading',
+    title: '☀️ Cosmic Light Theme — separate extension',
+    desc: 'Clean, eye-friendly light themes for focused reading — ships as its own pack',
     delay: 500,
     wide: true,
     themes: [

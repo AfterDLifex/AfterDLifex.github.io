@@ -4418,3 +4418,286 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 }
+
+/* ============================================
+   ENHANCED MOTION & HOVER EFFECTS
+   ============================================ */
+
+/* Smooth color/shadow transitions on interactive tags */
+.theme-tag,
+.badge,
+.project-status,
+.repo-visibility,
+.pair-node-badge {
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+/* ---- Card shine sweep on hover ---- */
+.project-card,
+.style-card,
+.aura-feature,
+.principle-card,
+.connect-card,
+.extension-card,
+.pair-node,
+.repo-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::after,
+.style-card::after,
+.aura-feature::after,
+.principle-card::after,
+.connect-card::after,
+.extension-card::after,
+.pair-node::after,
+.repo-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.05) 55%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.project-card:hover::after,
+.style-card:hover::after,
+.aura-feature:hover::after,
+.principle-card:hover::after,
+.connect-card:hover::after,
+.extension-card:hover::after,
+.pair-node:hover::after,
+.repo-card:hover::after {
+  left: 130%;
+}
+
+/* Ensure card content sits above the shine layer */
+.project-card > *,
+.style-card > *,
+.aura-feature > *,
+.principle-card > *,
+.connect-card > *,
+.extension-card > *,
+.pair-node > *,
+.repo-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- Featured project: flowing gradient border ---- */
+.featured-project {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg-glass), var(--bg-glass)) padding-box,
+    linear-gradient(120deg, rgba(124, 140, 253, 0.55), rgba(255, 126, 179, 0.45), rgba(168, 85, 247, 0.55), rgba(124, 140, 253, 0.55)) border-box;
+  background-size:
+    100% 100%,
+    300% 300%;
+  animation: borderFlow 6s ease infinite;
+}
+
+@keyframes borderFlow {
+  0%,
+  100% {
+    background-position:
+      0 0,
+      0% 50%;
+  }
+
+  50% {
+    background-position:
+      0 0,
+      100% 50%;
+  }
+}
+
+/* ---- Icon micro-animations on card hover ---- */
+.project-icon,
+.aura-icon,
+.connect-icon,
+.style-icon {
+  transition: transform var(--transition-medium);
+}
+
+.project-card:hover .project-icon,
+.aura-feature:hover .aura-icon,
+.connect-card:hover .connect-icon,
+.style-card:hover .style-icon {
+  transform: translateY(-3px) rotate(-6deg) scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(124, 140, 253, 0.55));
+}
+
+/* ---- Nav brand hover ---- */
+.nav-brand {
+  transition: transform var(--transition-fast);
+}
+
+.nav-brand:hover {
+  transform: scale(1.04);
+}
+
+.nav-brand:hover .nav-icon {
+  filter: drop-shadow(0 0 10px rgba(124, 140, 253, 0.7));
+  animation: iconFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* ---- Footer brand hover ---- */
+.footer-brand {
+  transition: transform var(--transition-medium);
+}
+
+.footer-brand:hover {
+  transform: translateY(-2px);
+}
+
+.footer-brand:hover img {
+  filter: drop-shadow(0 0 10px rgba(124, 140, 253, 0.7));
+}
+
+/* ---- Repo card: lift + glow edge ---- */
+.repo-card {
+  transition:
+    transform var(--transition-medium),
+    border-color var(--transition-medium),
+    box-shadow var(--transition-medium);
+}
+
+/* ---- Repo visibility badge subtle pulse for public ---- */
+.repo-visibility:not(.private) {
+  animation: badgePulseSoft 3s ease-in-out infinite;
+}
+
+@keyframes badgePulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* ---- Pair connector arrow breathe ---- */
+.pair-connector svg {
+  transition: transform var(--transition-medium);
+}
+
+.pair-node:hover ~ .pair-connector svg,
+.pair-node:hover + .pair-connector svg {
+  transform: scale(1.25);
+}
+
+/* ---- Buttons: extra lift + glow on hover ---- */
+.btn {
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 28px rgba(124, 140, 253, 0.45), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.btn-outline:hover {
+  box-shadow: 0 0 22px rgba(255, 126, 179, 0.28);
+}
+
+/* ---- Stack item ripple glow ---- */
+.stack-item {
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.stack-item:hover {
+  box-shadow: 0 0 16px rgba(124, 140, 253, 0.25);
+}
+
+/* ---- Theme tag smooth border transition (JS-driven glow) ---- */
+.theme-tag {
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform var(--transition-fast);
+}
+
+.theme-tag:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* ---- Scroll indicator gentle bounce ---- */
+.scroll-indicator {
+  animation: scrollBounce 2.6s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+/* ---- Reduced motion respect ---- */
+@media (prefers-reduced-motion: reduce) {
+  .featured-project,
+  .repo-visibility:not(.private),
+  .scroll-indicator,
+  .pair-connector svg,
+  .nav-brand:hover .nav-icon {
+    animation: none;
+  }
+
+  .project-card::after,
+  .style-card::after,
+  .aura-feature::after,
+  .principle-card::after,
+  .connect-card::after,
+  .extension-card::after,
+  .pair-node::after,
+  .repo-card::after {
+    display: none;
+  }
+}
