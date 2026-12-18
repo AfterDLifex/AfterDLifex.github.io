@@ -1,0 +1,19 @@
+<!-- ===== PHILOSOPHY ===== -->
+<section class="philosophy section" id="philosophy">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">05 — Philosophy</span>
+      <h2 class="section-title">Design Principles</h2>
+    </div>
+
+    <div class="principles-grid">
+      @for (principle of principles; track principle.number) {
+        <div class="principle-card" data-aos="fade-up" [attr.data-aos-delay]="principle.delay">
+          <div class="principle-number">{{ principle.number }}</div>
+          <h3>{{ principle.title }}</h3>
+          <p>{{ principle.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
