@@ -4,6 +4,7 @@
     <div class="section-header" data-aos="fade-up">
       <span class="section-tag">03 — Projects</span>
       <h2 class="section-title">What I'm Building</h2>
+      <p class="section-desc">{{ totalRepos }} repositories — private source, public releases</p>
     </div>
 
     <div class="projects-grid">
@@ -18,10 +19,14 @@
           </div>
           <div class="project-status active">Active</div>
         </div>
-        <h3>Afterbox</h3>
+        <h3>AfterBox v2</h3>
         <p>Desktop workspace manager with native Webview API, race-safe lifecycle, and multi-tenant architecture.</p>
         <div class="project-tech">
-          <span>Tauri v2</span><span>Angular 17</span><span>Rust</span><span>SQLite</span>
+          <span>Tauri v2</span><span>Angular</span><span>Rust</span><span>SQLite</span>
+        </div>
+        <div class="project-foot">
+          <span class="repo-badge private">Private source</span>
+          <a href="https://github.com/AfterDLifex/afterBoxV2_release" class="project-link">Releases ↗</a>
         </div>
       </div>
 
@@ -39,7 +44,10 @@
         <h3>Zen Portfolio</h3>
         <p>Futuristic calm portfolio app with particle backgrounds, glassmorphism UI, and SQLite backend.</p>
         <div class="project-tech">
-          <span>Tauri v2</span><span>Angular 17</span><span>Signals</span><span>WAL Mode</span>
+          <span>Tauri v2</span><span>Angular</span><span>Signals</span><span>WAL Mode</span>
+        </div>
+        <div class="project-foot">
+          <span class="repo-badge private">Private</span>
         </div>
       </div>
 
@@ -55,10 +63,13 @@
           <div class="project-status active">Active</div>
         </div>
         <h3>To Do Tracker</h3>
-        <p>To Do Task tracking with Rust watchdog sidecar for hang detection, crash recovery, and native OS dialogs.
-        </p>
+        <p>Task tracking with Rust watchdog sidecar for hang detection, crash recovery, and native OS dialogs.</p>
         <div class="project-tech">
           <span>Tauri v2</span><span>Rust</span><span>Watchdog</span><span>IPC</span>
+        </div>
+        <div class="project-foot">
+          <span class="repo-badge private">Private source</span>
+          <a href="https://github.com/AfterDLifex/Todo-Tracker-Releases" class="project-link">Releases ↗</a>
         </div>
       </div>
 
@@ -77,7 +88,99 @@
         <div class="project-tech">
           <span>VS Code API</span><span>Open VSX</span><span>v1.5.3</span><span>MIT</span>
         </div>
+        <div class="project-foot">
+          <span class="repo-badge private">Private source</span>
+          <a href="https://open-vsx.org/extension/AfterDLifex/cosmic-themes-pack" class="project-link">Open VSX ↗</a>
+        </div>
       </div>
+    </div>
+
+    <!-- ===== SOURCE → RELEASE PAIRS ===== -->
+    <div class="repo-pairs" data-aos="fade-up">
+      <div class="repo-pairs-header">
+        <h3>Source → Release</h3>
+        <p>Private codebases shipped through public release mirrors</p>
+      </div>
+      @for (pair of pairs; track pair.id) {
+        <div class="repo-pair">
+          @if (pair.source; as source) {
+            <div class="pair-node pair-source">
+              <span class="pair-node-badge">Private source</span>
+              <h4>{{ source.label ?? source.repo }}</h4>
+              <p>{{ source.description }}</p>
+              <div class="pair-node-meta">
+                @if (source.language; as lang) {
+                  <span class="repo-lang"><i [style.background]="source.langColor"></i>{{ lang }}</span>
+                }
+                <span>Updated {{ formatUpdated(source.updated) }}</span>
+              </div>
+            </div>
+          }
+          <div class="pair-connector" aria-hidden="true">
+            <span class="pair-line"></span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+            <span class="pair-line"></span>
+          </div>
+          @if (pair.release; as release) {
+            <div class="pair-node pair-release">
+              <span class="pair-node-badge public">Public releases</span>
+              <h4>{{ release.label ?? release.repo }}</h4>
+              <p>{{ release.description }}</p>
+              <div class="pair-node-meta">
+                <span>Updated {{ formatUpdated(release.updated) }}</span>
+                @if (release.url; as url) {
+                  <a [href]="url" class="pair-node-link">View repo ↗</a>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- ===== ALL REPOSITORIES ===== -->
+    <div class="repo-directory" data-aos="fade-up">
+      <div class="repo-directory-header">
+        <h3>All Repositories</h3>
+        <p>{{ totalRepos }} repos across {{ repoGroups.length }} collections</p>
+      </div>
+      @for (group of repoGroups; track group.id) {
+        <div class="repo-group">
+          <div class="repo-group-head">
+            <h4>{{ group.title }}</h4>
+            <span class="repo-group-tag">{{ group.tag }}</span>
+          </div>
+          <div class="repo-grid">
+            @for (repo of group.repos; track repo.repo) {
+              <div class="repo-card">
+                <div class="repo-card-top">
+                  <span class="repo-visibility" [class.private]="repo.isPrivate">
+                    @if (repo.isPrivate) {
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                    } @else {
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+                    }
+                    {{ repo.isPrivate ? 'Private' : 'Public' }}
+                  </span>
+                  @if (repo.url) {
+                    <a [href]="repo.url" class="repo-ext" aria-label="Open repository">↗</a>
+                  }
+                </div>
+                <h5>{{ repo.label ?? repo.repo }}</h5>
+                <p>{{ repo.description }}</p>
+                <div class="repo-card-meta">
+                  @if (repo.language; as lang) {
+                    <span class="repo-lang"><i [style.background]="repo.langColor"></i>{{ lang }}</span>
+                  }
+                  <span>Updated {{ formatUpdated(repo.updated) }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
     </div>
   </div>
 </section>
