@@ -1871,8 +1871,8 @@ body {
   justify-content: space-between;
   padding: 1rem 3rem;
   background: rgba(5, 5, 8, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--bg-glass-border);
   transition: all var(--transition-medium);
   transform-style: preserve-3d;
@@ -2390,7 +2390,7 @@ body {
   background: var(--bg-glass);
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-md);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
   transition: all var(--transition-medium);
   transform: translateZ(10px);
 }
@@ -2539,7 +2539,7 @@ body {
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-lg);
   padding: 2.5rem;
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
   overflow: hidden;
   transform: translateZ(20px);
   transition: all var(--transition-medium);
@@ -2689,7 +2689,7 @@ body {
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-md);
   padding: 1.5rem;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
   transition: all var(--transition-medium);
   transform: translateZ(10px);
 }
@@ -2747,7 +2747,7 @@ body {
   border-radius: var(--radius-lg);
   padding: 2.5rem;
   margin-bottom: 3rem;
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
   transform: translateZ(10px);
   transition: all var(--transition-medium);
 }
@@ -2953,8 +2953,8 @@ body {
   background: var(--bg-glass);
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+  backdrop-filter: blur(6px);
   transition: all var(--transition-medium);
   overflow: hidden;
   transform: translateZ(10px);
@@ -3064,7 +3064,7 @@ body {
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-lg);
   padding: 2rem;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
   transform: translateZ(10px);
   transition: all var(--transition-medium);
 }
@@ -3140,7 +3140,7 @@ body {
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-lg);
   padding: 2rem;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
   transition: all var(--transition-medium);
   transform: translateZ(10px);
 }
@@ -3200,7 +3200,7 @@ body {
   background: var(--bg-glass);
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
   text-decoration: none;
   color: inherit;
   transition: all var(--transition-medium);
@@ -4129,8 +4129,8 @@ body {
   background: var(--bg-glass);
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-lg);
-  padding: 1.4rem 1.5rem;
-  backdrop-filter: blur(10px);
+  padding: 1.15rem 1.3rem;
+  backdrop-filter: blur(6px);
   transition: all var(--transition-medium);
   overflow: hidden;
 }
@@ -4292,8 +4292,8 @@ body {
   background: var(--bg-glass);
   border: 1px solid var(--bg-glass-border);
   border-radius: var(--radius-md);
-  padding: 1.1rem 1.2rem;
-  backdrop-filter: blur(8px);
+  padding: 0.95rem 1.05rem;
+  backdrop-filter: blur(5px);
   transition: all var(--transition-medium);
   overflow: hidden;
 }
@@ -4461,7 +4461,7 @@ body {
   content: '';
   position: absolute;
   top: 0;
-  left: -80%;
+  left: 0;
   width: 55%;
   height: 100%;
   background: linear-gradient(
@@ -4472,10 +4472,11 @@ body {
     rgba(255, 255, 255, 0.05) 55%,
     transparent 100%
   );
-  transform: skewX(-18deg);
+  transform: translateX(-220%) skewX(-18deg);
   pointer-events: none;
-  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1;
+  will-change: transform;
 }
 
 .project-card:hover::after,
@@ -4486,7 +4487,7 @@ body {
 .extension-card:hover::after,
 .pair-node:hover::after,
 .repo-card:hover::after {
-  left: 130%;
+  transform: translateX(280%) skewX(-18deg);
 }
 
 /* Ensure card content sits above the shine layer */
@@ -4668,6 +4669,15 @@ body {
 }
 
 /* ============================================
+   SCROLL PERFORMANCE — pause heavy bg animation
+   ============================================ */
+body.is-scrolling .cosmic-bg *,
+body.is-scrolling .bg-cosmic-events,
+body.is-scrolling .bg-cosmic-events * {
+  animation-play-state: paused !important;
+}
+
+/* ============================================
    REPOSITORY EXPLORER — interactive + animated
    ============================================ */
 
@@ -4686,7 +4696,7 @@ body {
   background: var(--bg-glass);
   border: 1px solid var(--bg-glass-border);
   border-radius: 100px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
   transition:
     border-color var(--transition-fast),
     box-shadow var(--transition-fast);

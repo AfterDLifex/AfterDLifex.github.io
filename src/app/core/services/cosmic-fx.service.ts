@@ -706,12 +706,14 @@ export class CosmicFxService implements OnDestroy {
         this.isScrollingFast = true;
         this.stopParticleAnimation();
         this.stopSpaceshipAnimation();
+        document.body.classList.add('is-scrolling');
       }
       if (this.scrollEndTimer) clearTimeout(this.scrollEndTimer);
       this.scrollEndTimer = setTimeout(() => {
         this.isScrollingFast = false;
         this.startParticleAnimation();
         this.startSpaceshipAnimation();
+        document.body.classList.remove('is-scrolling');
       }, 150);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
