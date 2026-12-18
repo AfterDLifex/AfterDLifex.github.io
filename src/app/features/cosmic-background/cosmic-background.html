@@ -1,0 +1,215 @@
+<!-- ===== FIXED COSMIC BACKGROUND ===== -->
+<div class="cosmic-bg">
+  <div class="sun-container">
+    <div class="sun">
+      <div class="sun-surface"></div>
+    </div>
+  </div>
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+  <div class="nebula nebula-4"></div>
+  <div class="galaxy-container">
+    <div class="galaxy">
+      <div class="galaxy-arm"></div>
+      <div class="galaxy-arm"></div>
+      <div class="galaxy-arm"></div>
+      <div class="galaxy-arm"></div>
+      <div class="galaxy-arm"></div>
+      <div class="galaxy-arm-outer"></div>
+      <div class="galaxy-arm-outer"></div>
+      <div class="galaxy-arm-outer"></div>
+      <div class="galaxy-arm-outer"></div>
+      <div class="galaxy-arm-outer"></div>
+      <div class="galaxy-stars"></div>
+    </div>
+  </div>
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+  <div class="shooting-star shooting-star-3"></div>
+  <div class="planet planet-1"></div>
+  <div class="planet planet-2"></div>
+  <div class="planet planet-3"></div>
+</div>
+
+<!-- Particle Canvas (Stars) -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ===== COSMIC EVENT BACKGROUND ANIMATIONS ===== -->
+<div class="bg-cosmic-events">
+  <!-- Black Hole - top left -->
+  <div class="bg-event" id="bg-black-hole" data-cosmic-event="black-hole" style="top:8%;left:5%;">
+    <div class="black-hole-container">
+      <div class="black-hole"></div>
+      <div class="accretion-disk"></div>
+    </div>
+  </div>
+
+  <!-- Supernova - top right -->
+  <div class="bg-event" id="bg-supernova" data-cosmic-event="supernova" style="top:5%;right:8%;">
+    <div class="supernova-container">
+      <div class="supernova-star"></div>
+      <div class="supernova-shockwave"></div>
+      <div class="supernova-shockwave"></div>
+      <div class="supernova-shockwave"></div>
+      <div class="supernova-shockwave"></div>
+    </div>
+  </div>
+
+  <!-- Nebula Rebirth - left mid -->
+  <div class="bg-event" id="bg-nebula-rebirth" data-cosmic-event="nebula-rebirth" style="top:30%;left:2%;">
+    <div class="nebula-rebirth-container">
+      <div class="nebula-cloud nebula-cloud-1"></div>
+      <div class="nebula-cloud nebula-cloud-2"></div>
+      <div class="nebula-cloud nebula-cloud-3"></div>
+    </div>
+  </div>
+
+  <!-- Wormhole - right mid -->
+  <div class="bg-event" id="bg-wormhole" data-cosmic-event="wormhole" style="top:28%;right:3%;">
+    <div class="wormhole-container">
+      <div class="wormhole-ring"></div>
+      <div class="wormhole-ring"></div>
+      <div class="wormhole-ring"></div>
+      <div class="wormhole-ring"></div>
+      <div class="wormhole-ring"></div>
+      <div class="wormhole-ring"></div>
+      <div class="wormhole-tunnel"></div>
+    </div>
+  </div>
+
+  <!-- Quasar Jet - bottom left -->
+  <div class="bg-event" id="bg-quasar" data-cosmic-event="quasar" style="bottom:10%;left:4%;">
+    <div class="quasar-container">
+      <div class="quasar-core"></div>
+      <div class="quasar-jet quasar-jet-left"></div>
+      <div class="quasar-jet quasar-jet-right"></div>
+    </div>
+  </div>
+
+  <!-- Pulsar - bottom right -->
+  <div class="bg-event" id="bg-pulsar" data-cosmic-event="pulsar" style="bottom:5%;right:5%;">
+    <div class="pulsar-container">
+      <div class="pulsar-star"></div>
+      <div class="pulsar-beam"></div>
+      <div class="pulsar-beam"></div>
+    </div>
+  </div>
+
+  <!-- Gamma Ray Burst - center left -->
+  <div class="bg-event" id="bg-gamma-burst" data-cosmic-event="gamma-burst" style="top:55%;left:6%;">
+    <div class="gamma-burst-container">
+      <div class="gamma-source"></div>
+      <div class="gamma-ray"></div>
+      <div class="gamma-ray"></div>
+      <div class="gamma-ray"></div>
+      <div class="gamma-ray"></div>
+      <div class="gamma-ray"></div>
+      <div class="gamma-ray"></div>
+      <div class="gamma-ray"></div>
+      <div class="gamma-ray"></div>
+    </div>
+  </div>
+
+  <!-- Solar System - center right -->
+  <div class="bg-event" id="bg-solar-system" data-cosmic-event="solar-system" style="top:58%;right:2%;">
+    <div class="solar-system-container">
+      <div class="solar-sun"></div>
+      <div class="orbit-ring orbit-ring-1"></div>
+      <div class="orbit-ring orbit-ring-2"></div>
+      <div class="orbit-ring orbit-ring-3"></div>
+      <div class="orbit-ring orbit-ring-4"></div>
+      <div class="orbit-ring orbit-ring-5"></div>
+      <div class="orbit-ring orbit-ring-6"></div>
+      <div class="orbit-planet planet-mercury"></div>
+      <div class="orbit-planet planet-venus"></div>
+      <div class="orbit-planet planet-earth"></div>
+      <div class="orbit-planet planet-mars"></div>
+      <div class="orbit-planet planet-jupiter"></div>
+      <div class="orbit-planet planet-saturn"></div>
+    </div>
+  </div>
+
+  <!-- Aurora Borealis - top center -->
+  <div class="bg-event bg-event-wide" id="bg-aurora" data-cosmic-event="aurora" style="top:2%;left:15%;width:70%;">
+    <div class="aurora-container">
+      <div class="aurora-curtain aurora-curtain-1"></div>
+      <div class="aurora-curtain aurora-curtain-2"></div>
+      <div class="aurora-curtain aurora-curtain-3"></div>
+    </div>
+  </div>
+
+  <!-- Asteroid Belt - bottom center-left -->
+  <div class="bg-event" id="bg-asteroid-belt" data-cosmic-event="asteroid-belt" style="bottom:8%;left:35%;">
+    <div class="asteroid-container">
+      <div class="asteroid-belt"></div>
+    </div>
+  </div>
+
+  <!-- Cosmic Web - center -->
+  <div class="bg-event" id="bg-cosmic-web" data-cosmic-event="cosmic-web" style="top:42%;left:40%;">
+    <div class="cosmic-web-container">
+    </div>
+  </div>
+
+  <!-- Comet 1 - crossing diagonal -->
+  <div class="bg-event" id="bg-comet-1" data-cosmic-event="comet" style="top:15%;left:10%;">
+    <div class="comet-container">
+      <div class="comet"></div>
+      <div class="comet-tail"></div>
+      <div class="comet-trail"></div>
+    </div>
+  </div>
+
+  <!-- Comet 2 - opposite direction -->
+  <div class="bg-event" id="bg-comet-2" data-cosmic-event="comet" style="bottom:20%;right:15%;">
+    <div class="comet-container">
+      <div class="comet"></div>
+      <div class="comet-tail"></div>
+      <div class="comet-trail"></div>
+    </div>
+  </div>
+
+  <!-- Comet 3 - vertical drift -->
+  <div class="bg-event" id="bg-comet-3" data-cosmic-event="comet" style="top:50%;left:50%;">
+    <div class="comet-container">
+      <div class="comet"></div>
+      <div class="comet-tail"></div>
+      <div class="comet-trail"></div>
+    </div>
+  </div>
+
+  <!-- Binary Star System - orbiting pair -->
+  <div class="bg-event" id="bg-binary-star" data-cosmic-event="binary-star" style="top:20%;right:30%;">
+    <div class="binary-star-container">
+      <div class="binary-star-1"></div>
+      <div class="binary-star-2"></div>
+    </div>
+  </div>
+
+  <!-- Pulsar Wind Nebula - cascading arcs -->
+  <div class="bg-event" id="bg-pulsar-wind" data-cosmic-event="pulsar-wind" style="top:72%;left:22%;">
+    <div class="pulsar-wind-container">
+      <div class="pulsar-wind-core"></div>
+      <div class="pulsar-wind-arc"></div>
+      <div class="pulsar-wind-arc"></div>
+      <div class="pulsar-wind-arc"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SPACESHIP CURSOR ===== -->
+<div class="spaceship-cursor" id="spaceshipCursor">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2L14 10H22L16 14L18 22L12 17L6 22L8 14L2 10H10L12 2Z" fill="url(#shipGrad)"
+      stroke="rgba(124,140,253,0.8)" stroke-width="0.5" />
+    <defs>
+      <linearGradient id="shipGrad" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#7c8cfd" />
+        <stop offset="50%" stop-color="#a855f7" />
+        <stop offset="100%" stop-color="#ff7eb3" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="engine-flame"></div>
+</div>

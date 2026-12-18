@@ -1,0 +1,24 @@
+<!-- ===== TECH STACK ===== -->
+<section class="stack section" id="stack">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">04 — Stack</span>
+      <h2 class="section-title">Technologies</h2>
+    </div>
+
+    <div class="stack-categories">
+      @for (category of categories; track category.title) {
+        <div class="stack-category" data-aos="fade-up" [attr.data-aos-delay]="category.delay">
+          <h3>{{ category.title }}</h3>
+          <div class="stack-items">
+            @for (item of category.items; track item.name) {
+              <div class="stack-item" [attr.data-color]="item.color">
+                <span class="stack-dot" [style.background]="item.color"></span><span>{{ item.name }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

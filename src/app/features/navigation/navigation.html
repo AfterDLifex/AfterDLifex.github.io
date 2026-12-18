@@ -1,0 +1,22 @@
+<nav class="nav-glass" id="navbar" [class.scrolled]="scrolled()">
+  <div class="nav-brand">
+    <img src="assets/icon.png" alt="AfterDLifex" class="nav-icon" />
+    <span class="nav-title">AfterDLifex</span>
+  </div>
+  <ul class="nav-links" [class.active]="menuOpen()">
+    @for (link of links; track link.id) {
+      <li>
+        <a
+          [href]="'#' + link.id"
+          class="nav-link"
+          [class.active]="activeId() === link.id"
+          [attr.data-text]="link.label"
+          (click)="scrollTo(link.id, $event)"
+        >{{ link.label }}</a>
+      </li>
+    }
+  </ul>
+  <div class="nav-toggle" id="navToggle" (click)="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>

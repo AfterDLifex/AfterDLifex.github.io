@@ -1,0 +1,153 @@
+<!-- ===== EXTENSIONS ===== -->
+<section class="extensions section" id="extensions">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">02 — Extensions</span>
+      <h2 class="section-title">Cosmic Dark Themes Pack</h2>
+      <p class="section-desc">v1.5.3 — 30 Themes · Light &amp; Dark · AURA V3 · HTML Tag Colors</p>
+    </div>
+
+    <div class="extension-hero" data-aos="fade-up">
+      <div class="extension-card featured">
+        <div class="extension-glow"></div>
+        <div class="extension-content">
+          <img src="assets/icon.png" alt="Cosmic Infinity" class="extension-icon" />
+          <div class="extension-info">
+            <h3>Cosmic Dark Themes Pack</h3>
+            <p class="extension-version">v1.5.3 — Light &amp; Dark · HTML Tag Colors · AURA V3</p>
+            <p class="extension-desc">
+              <strong>30 themes</strong> — 25 dark + 5 light Classic themes. <strong>NEW in 1.5.3:</strong> Light
+              theme UI improvements.
+              <strong>v1.5.2:</strong> Soft, eye-friendly light workbench colors. <strong>v1.5.1:</strong> 5 new Light
+              Classic themes.
+              <strong>v1.4.1:</strong> 75% smaller extension (1.5MB → 350KB). <strong>v1.3.1:</strong> Punctuation
+              visibility fixed.
+              <strong>v1.3.0:</strong> 12 user-configurable settings. <strong>v1.2.0:</strong> HTML Tag Colorization —
+              6-level nesting, 7 semantic categories.
+              <strong>v1.1.0:</strong> AURA V3 Engine — bracket colors, error glow, unsaved indicators &amp; icon state
+              system.
+            </p>
+            <div class="extension-badges">
+              <span class="badge">v1.5.3</span>
+              <span class="badge">30 Themes</span>
+              <span class="badge">Light + Dark</span>
+              <span class="badge">HTML Tag Colors</span>
+              <span class="badge">AURA V3</span>
+              <span class="badge">Settings UI</span>
+              <span class="badge">75% Smaller</span>
+            </div>
+          </div>
+        </div>
+        <div class="extension-actions">
+          <a href="https://open-vsx.org/extension/AfterDLifex/cosmic-themes-pack" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Install via Open VSX
+          </a>
+          <a href="https://github.com/AfterDLifex/cosmic-dark-themes" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+            View Source
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="aura-section" data-aos="fade-up" style="margin-bottom: 2rem;">
+      <h3 class="aura-title">
+        <span class="aura-badge">NEW in v1.2.0</span>
+        HTML Tag Pair Colorization System
+      </h3>
+      <div class="aura-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px,1fr));">
+        @for (feature of tagFeatures; track feature.title) {
+          <div class="aura-feature">
+            <div class="aura-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                [innerHTML]="icons[feature.icon]"></svg>
+            </div>
+            <h4>{{ feature.title }}</h4>
+            <p>{{ feature.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="style-grid">
+      @for (card of styleCards; track card.title) {
+        <div class="style-card" data-aos="fade-up" [attr.data-aos-delay]="card.delay"
+          [style.grid-column]="card.wide ? '1 / -1' : null"
+          [style.border-color]="card.wide ? 'rgba(255,255,255,0.15)' : null">
+          <div class="style-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              [innerHTML]="icons[card.icon]"></svg>
+          </div>
+          <h4>{{ card.title }}</h4>
+          <p>{{ card.desc }}</p>
+          <div class="style-themes">
+            @for (theme of card.themes; track theme.name) {
+              <span class="theme-tag" [style.--accent]="theme.accent">{{ theme.name }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="aura-section" data-aos="fade-up">
+      <h3 class="aura-title">
+        <span class="aura-badge">⚡</span>
+        AURA V3 Engine — Complete Toolkit
+      </h3>
+      <div class="aura-grid">
+        @for (feature of auraFeatures; track feature.title) {
+          <div class="aura-feature">
+            <div class="aura-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                [innerHTML]="icons[feature.icon]"></svg>
+            </div>
+            <h4>{{ feature.title }}</h4>
+            <p>{{ feature.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="install-section" data-aos="fade-up">
+      <h3>Quick Install — Cosmic Themes Pack v1.5.3</h3>
+      <div class="install-tabs">
+        <button class="install-tab" [class.active]="activeTab() === 'ovsx'" (click)="selectTab('ovsx')">Open VSX</button>
+        <button class="install-tab" [class.active]="activeTab() === 'manual'" (click)="selectTab('manual')">Manual</button>
+      </div>
+      <div class="install-content" [class.active]="activeTab() === 'ovsx'">
+        <div class="code-block">
+          <code>{{ ovsxCommand }}</code>
+          <button class="copy-btn" [class.copied]="copiedKey() === 'ovsx'"
+            (click)="copy(ovsxCommand, 'ovsx')">
+            @if (copiedKey() === 'ovsx') {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
+            } @else {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            }
+          </button>
+        </div>
+      </div>
+      <div class="install-content" [class.active]="activeTab() === 'manual'">
+        <div class="code-block">
+          <code>git clone https://github.com/AfterDLifex/cosmic-dark-themes.git<br />cd cosmic-dark-themes &amp;&amp; code --install-extension cosmic-themes-pack.vsix</code>
+          <button class="copy-btn" [class.copied]="copiedKey() === 'manual'"
+            (click)="copy(manualCopy, 'manual')">
+            @if (copiedKey() === 'manual') {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
+            } @else {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            }
+          </button>
+        </div>
+      </div>
+      <p style="font-size: 0.8rem; margin-top: 1rem; color:#B0B8DA;">✨ Supports editorTagHighlight.foreground1-6,
+        category.*.foreground, nestingLevel indicators &amp; active tag glow</p>
+    </div>
+  </div>
+</section>
